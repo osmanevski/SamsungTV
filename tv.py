@@ -204,6 +204,30 @@ class WS:
         return p
 
 
+def _baglanti_onayi_bekle(ws, timeout=35):
+    """Kumanda bildirimlerini atlayip gercek baglanti onayini bekle."""
+    son = time.monotonic() + timeout
+    onceki_timeout = ws.sock.gettimeout()
+    try:
+        while True:
+            kalan = son - time.monotonic()
+            if kalan <= 0:
+                raise socket.timeout("TV baglanti onayi zaman asimina ugradi")
+            ws.sock.settimeout(kalan)
+            msg = json.loads(ws.recv().decode())
+            event = msg.get("event", "")
+            if event == "ms.channel.connect":
+                return msg
+            # TV, onaydan once touchDisable/touchEnable gibi bildirimler yollar.
+            if isinstance(event, str) and event.startswith("ms.remote."):
+                continue
+            raise RuntimeError(f"beklenmeyen baglanti olayi: {event}")
+    except socket.timeout:
+        raise RuntimeError("TV baglanti onayi zaman asimina ugradi") from None
+    finally:
+        ws.sock.settimeout(onceki_timeout)
+
+
 def connect():
     global IP
     os.makedirs(CFG, exist_ok=True)
@@ -226,9 +250,11 @@ def connect():
         sys.exit("TV'ye ulasilamadi (" + "; ".join(hatalar) + ")\n"
                  "TV kapali veya agda degil olabilir.")
     ws = WS(sock, rest)
-    msg = json.loads(ws.recv().decode())
-    if msg.get("event") != "ms.channel.connect":
-        sys.exit(f"beklenmeyen yanit: {msg}")
+    try:
+        msg = _baglanti_onayi_bekle(ws)
+    except (OSError, RuntimeError, ValueError) as e:
+        sock.close()
+        sys.exit(str(e))
     new = (msg.get("data") or {}).get("token")
     if new and new != token:
         with open(TOKEN_FILE, "w") as f:

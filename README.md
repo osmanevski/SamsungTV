@@ -18,7 +18,7 @@ Bu depoda iki ayrı iş duruyor:
 
 - `tv.py`  — Samsung Tizen TV'yi kontrol eden Python script'i
 - `kumanda/` — tarayıcıdan çalışan kontrol paneli (aşağıda)
-- `kamera/` — Mac kamerasını ev ağına yayınlayan ayrı araç
+- `kamera/` — Mac kamerasını ev ağına yayınlayan ayrı araç (yalnız yerelde; `.gitignore` ile depo dışı)
 - `tizen-iptv/` — TV'ye kurulan IPTV uygulaması + Mac'teki yönetim sunucusu
 - Yerel M3U listeleri `.gitignore` ile dışlanır; `PLAYLIST` değişkeniyle seçilir
 - Token `~/.config/samsung-tv/token` içinde durur (git'e girmez, burada tutulmaz)
@@ -31,6 +31,7 @@ Bu depoda iki ayrı iş duruyor:
     ./tv.py text "merhaba"       acik metin kutusuna yaz
     ./tv.py apps                 acilabilen uygulamalari listele
     ./tv.py netflix              Netflix'i ac
+    ./tv.py youtube              YouTube'u ac
 
 ## Kontrol paneli (tarayıcı kumandası)
 

@@ -94,7 +94,8 @@ TV Extension 4.0 artık indirilemiyor ama gerek de yok.
 
 **Kırılganlık — Mac'in IP'si üç yere gömülü.** Değişirse üçünü de güncelle:
 
-1. `uygulama.js` içindeki `MAC` sabiti (TV kanal listesini buradan çeker)
+1. `uygulama.js` içindeki `MAC` sabiti (TV kanal listesini buradan çeker;
+   TV'nin `localStorage`'ında `sunucuAdresi` varsa o önce gelir — TV'de düzenleme arayüzü yok)
 2. TV'nin Developer Mode **Host PC IP** alanı (`sdb connect` buna bakar)
 3. Panelin açıldığı adres
 
@@ -242,8 +243,9 @@ Arayüz metinlerinde "süzme" değil **"filtreleme"** sözcüğü kullanılıyor
 **Toplu temizlik** iki yoldan:
 `/api/kaynak-sil` bir kaynaktan gelen tüm kanalları sunucuda siler (arayüzde
 `Kaynaklar` penceresi) — **anında kalıcıdır**, Kaydet beklemez.
-Arayüzdeki `Süzülenleri sil` ise süzgece uyanları tarayıcıda siler, Kaydet'e
-kadar geri alınabilir (sayfayı yenilemek yeter).
+Arayüzdeki `Filtrelenenleri sil` ise filtreye uyan tüm kanalları onay
+penceresinden sonra sunucuda siler (`/api/toplu`) — o da **anında kalıcıdır**,
+geri alınamaz (bkz. bölüm 12).
 
 ## 8. Canlı yayın mı film mi (`tur` alanı)
 
